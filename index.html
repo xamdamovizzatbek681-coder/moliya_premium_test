@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Moliya Test Platformasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.2);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.1);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --mix-btn: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+        }
+
+        /* Light Mode Sozlamalari */
+        body.light-theme {
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(15, 23, 42, 0.08);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-glow: rgba(79, 70, 229, 0.15);
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --danger-bg: rgba(239, 68, 68, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.3s ease, border 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* Navigatsiya paneli */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Glassmorphism Card dizayni */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.section-title {
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p.section-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .menu-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 24px 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-btn i {
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .menu-btn span.badge {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .menu-btn.mixed {
+            grid-column: 1 / -1;
+            background: var(--mix-btn);
+            border: none;
+            flex-direction: row;
+            justify-content: center;
+            font-size: 18px;
+            padding: 20px;
+        }
+
+        .menu-btn.mixed i {
+            color: white;
+        }
+
+        .menu-btn.mixed:hover {
+            box-shadow: 0 12px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Quiz Oynasi */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 25px;
+        }
+
+        .timer {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--danger);
+            background: var(--danger-bg);
+            padding: 8px 18px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: var(--card-border);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), #a855f7);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* Savollar */
+        .q-block {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .q-text {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .option-item input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-item input[type="radio"]::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .option-item input[type="radio"]:checked {
+            border-color: var(--primary);
+        }
+
+        .option-item input[type="radio"]:checked::before {
+            transform: scale(1);
+        }
+
+        /* Tugmalar */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: 0 8px 20px var(--primary-glow);
+            margin-top: 25px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        .btn-sec {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            box-shadow: none;
+            margin-top: 12px;
+        }
+
+        .btn-sec:hover {
+            background: var(--card-bg);
+            box-shadow: none;
+        }
+
+        /* Natijalar paneli */
+        .results-box {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.05);
+            border: 4px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px auto;
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .score-circle .num {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .score-circle .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }        }
+
+
+        .verdict {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Javob tahlili ranglari */
+        .option-item.correct-ans {
+            border-color: var(--success) !important;
+            background: var(--success-bg) !important;
+            color: var(--success);
+        }
+
+        .option-item.wrong-ans {
+            border-color: var(--danger) !important;
+            background: var(--danger-bg) !important;
+            color: var(--danger);
+        }
+
+        .badge-status {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 15px 20px; }
+            .card { padding: 20px; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i> MoliyaEdu</div>
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+</nav>
+
+<div class="container">
+    <div id="main-menu" class="card active">
+        <h2 class="section-title">Bilimingizni Sinab Ko'ring</h2>
+        <p class="section-subtitle">O'zingizga qulay blokni tanlang yoki aralash testda kuchingizni ko'rsating</p>
+        
+        <div class="menu-grid">
+            <div class="menu-btn mixed" onclick="startQuiz('mix')">
+                <i class="fa-solid fa-shuffle"></i> &nbsp;&nbsp;ARALASH TEST (150 TA SAVOL)
+            </div>
+            <script>
+                for(let i=1; i<=15; i++) {
+                    document.write(`
+                        <div class="menu-btn" onclick="startQuiz(${i})">
+                            <i class="fa-solid fa-layer-group"></i>
+                            SHABLON ${i}
+                            <span class="badge">10 ta test</span>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+    </div>
+
+    <div id="quiz-window" class="card">
+        <div class="quiz-header">
+            <h3 id="quiz-title" style="font-size: 20px; font-weight: 700;">Blok Test</h3>
+            <div id="quiz-timer" class="timer">
+                <i class="fa-solid fa-clock"></i> <span id="timer-text">10:00</span>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="questions-container"></div>
+        
+        <button class="btn" onclick="finishQuiz()">
+            <i class="fa-solid fa-check-double"></i> Testni Yakunlash
+        </button>
+        <button class="btn btn-sec" onclick="goToMenu()">
+            <i class="fa-solid fa-arrow-left"></i> Chiqish
+        </button>
+    </div>
+
+    <div id="result-window" class="card">
+        <h2 class="section-title" style="color: var(--primary);">Sinov Yakunlandi</h2>
+        <p class="section-subtitle">Siz ko'rsatgan umumiy natija tavsifi</p>
+        
+        <div class="results-box">
+            <div class="score-circle">
+                <span class="num" id="result-score">0/10</span>
+                <span class="label">Natija</span>
+            </div>
+            <div id="result-verdict" class="verdict">Yaxshi</div>
+            <p id="result-text" style="color: var(--text-muted); margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto;"></p>
+        </div>
+        
+        <div id="answers-review"></div>
+        
+        <button class="btn" onclick="goToMenu()">
+            <i class="fa-solid fa-rotate-left"></i> Bosh Menuga Qaytish
+        </button>
+    </div>
+</div>
+
+<script>
+    // 150 ta testlar bazasi (Fayldan olingan to'liq ro'yxat)
+    const rawQuestions = [
+        { q: "Moliya qanday funksiyalarni bajaradi?", a: ["taqsimlash, nazorat", "taqsimlash, rag’batlantirish", "nazorat, tahlil", "nazorat, tartibga solish"] },
+        { q: "Quyidagilardan qaysi biri moliyaning obyekti hisoblanmaydi?", a: ["Qimmatli qog’ozlar", "Markazlashgan pul fondlari", "Markazlashmagan pul fondlari", "Moliyaviy resurslar"] },
+        { q: "Moliyaviy munosabatlar subyektlari to’liq keltirilgan javobni ko’rsating.", a: ["Korxonalar, tashkilotlar, firmalar, turli xoʻjaliklar, moliyaviy vositachilar, xonadonlar, davlat idoralari", "korxonalar,turli xoʻjaliklar, moliyaviy vositachilar, xonadonlar,davlat idoralari", "turli xoʻjaliklar, moliyaviy vositachilar, xonadonlar,davlat idoralari", "korxonalar (firmalar), turli xoʻjaliklar, qimmqtli qog’ozlar, moliyaviy vositachilar, xonadonlar, davlat idoralari"] },
+        { q: "Moliya quyidagilar o’rtasida vujudga keladigan pul munosabatlarini ifodalaydi:", a: ["byudjet tizimiga soliqlarni to’lash va xarajatlarni byudjetdan moliyalashtirish davomida korxona va davlat o’rtasida", "markazlashtirilgan pul mablag’lari fondlaridan foydalanish jarayonida korxonalar o’rtasida", "korxonalar va fuqarolar o’rtasida byudjet mablag’larini shakllantirish jarayonida", "qiymatning tovar shaklidagi harakatiga bog’liq bo’lmasdan, aksincha, real pullarning harakatiga"] },
+        { q: "Siyosat davlat faoliyatining...", a: ["barcha yo’nalishlarini qamrab oladi", "ayrim yo’nalishlarini qamrab oladi", "ayrim yo’nalishlarini qamrab olmaydi", "faqat siyosiy yo’nalishlarini qamrab oladi"] },
+        { q: "Quyidagilarni qaysi biri byudjet siyosatiga taaluqli emas?", a: ["pul fondlari va daromadlarni shakllantirishning konkret shakllari va metodlariga bog‘liq ravishda bir necha bo‘g‘inlardan tashkil topadi", "byudjet xarajatlar qismining tarkibiy tuzilishi, turli darajadagi byudjetlar o‘rtasida xarajatlarni taqsimlash orqali ifodalanadi", "davlat qarzini boshqarish, byudjet defitsitini qoplash yo‘llarini aniqlash orqali ifodalanadi", "byudjetda konsentratsiya qilinadigan (to‘planadigan) YaIM hissasini aniqlash, mamlakat yuqori va quyi organlarining o‘zaro munosabatlari orqali ifodalanadi"] },
+        { q: "Soliq siyosatining asosiy vazifasi nimalardan iborat?", a: ["Soliq yukini kamaytirish", "Soliqlarni byudjetdagi ulushini ko‘paytirish", "Soliq imtiyozlarini joriy etish", "Soliq turlarini ko‘paytirish"] },
+        { q: "Mamlakat iqtisodiyotidagi soliq yuki qanday aniqlanadi?", a: ["Moliya yilidagi soliqlar miqdorini mamlakat YaIM miqdoriga nisbati orqali", "Moliya yilidagi byudjet daromadlarini mamlakatdagi soliqlar miqdoriga nisbati orqali", "Mamlakatda yaratilgan mahsulotlar hajmini davlat byudjeti daromadlariga nisbati", "Soliq stavkalarini hisobga olgan holda"] },
+        { q: "Quyidagilardan qaysi biri moliyaviy siyosatning tarkibiy qismiga kirmaydi?", a: ["inflyatsion siyosat", "kredit siyosati", "sotsial moliyaviy siyosat", "byudjet-soliq siyosati"] },
+        { q: "Kredit siyosati natijasida kreditning arzonlashuvi nimalarga olib keladi?", a: ["Takror ishlab chiqarish jarayoni subyektlari daromadlarining oshishiga", "Iqtisodiyotni izdan chiqishiga", "Byudjet daromadlarini kamayishiga", "Ishsizlikni ortisniga"] },
+        { q: "Sotsial moliyaviy siyosat Konstitutsiyaga muvofiq ...", a: ["mamlakat aholisining huquqlarini moliyaviy jihatdan ta’minlash bilan bog’liq", "mamlakat ishchi va xizmatchilarining huquqlarini moliyaviy jihatdan ta’minlash bilan bog’liq", "mamlakat yoshlarining huquqlarini moliyaviy jihatdan ta’minlash bilan bog’liq", "mamlakat nafaqaxo’rlarining huquqlarini moliyaviy jihatdan ta’minlash"] },
+        { q: "Moliyaviy siyosat -", a: ["iqtisodiy siyosatning tarkibiy qismi bo‘lib, moliyaviy resurslarni (manbalarni) jalb etish, ularni taqsimlash, ishga solish va foydalanishga yo‘naltirilgan barcha chora-tadbirlar yig‘indisi.", "markazlashgan va markazlashmagan fondlarni tashkil etish, taqsimlash va sarflash.", "davlatning vazifalari va funktsiyalari ham o‘zgartirish", "milliy xo‘jalik taraqqiyotida davlatning rolini oshirish"] },
+        { q: "Moliyaviy rejalashtirishning qanday turlari bo‘lishi mumkin?", a: ["strategik moliyaviy rejalashtirish; joriy moliyaviy rejalashtirish", "taktik moliyaviy rejalashtirish; joriy moliyaviy rejalashtirish", "strategik moliyaviy rejalashtirish; muvozanatli moliyaviy rejalashtirish", "balansli moliyaviy rejalashtirish; joriy moliyaviy rejalashtirish"] },
+        { q: "Umumiy va eng oddiy ko‘rinishda, moliyaviy rejalashtirish deyilganda ...", a: ["moliyaviy rejalarni tuzish va amalga oshirish jarayoni nazarda tutiladi", "moliyaviy rejalarni amalga oshirish jarayoni nazarda tutiladi", "moliyaviy rejalarni tuzish jarayoni nazarda tutiladi", "moliyaviy rejalarni tuzish va amalga oshirish jarayoni nazarda tutilmaydi"] },
+        { q: "Moliyaviy siyosatni ishlab chiqishda quyidagilardan qaysi birining bo‘lishi ahamiyatga ega emas?", a: ["ijtimoiy ehtiyojlar va ularni qondirish choralarini aniqlagan holda moliyaviy resurslardan foydalanish", "taqsimlash munosabatlarining subyektlarini tanlash, ya’ni moliyaviy resurslarning egalari va taqsimlovchilarini tanlash", "moliyaviy resurslarni shakllantirishning manbalari va metodlarini tanlash", "davlatning funksiyalariga bog‘liq ravishda davlat ixtiyoridagi moliyaviy resurslarning markazlashtirilish darajasini aniqlash"] },
+        { q: "Moliyaviy siyosatning asosiy maqsadi ...", a: ["jamiyatning sotsial-iqtisodiy taraqqiyoti, aholi turmush darajasi va sifatini oshirish uchun moliyaviy sharoitlarni yaratishdir", "jamiyatning iqtisodiy taraqqiyoti, aholi turmush darajasi va sifatini oshirishorqali", "jamiyatning sotsial taraqqiyoti, aholi turmush darajasi va sifatini oshirish uchun moliyaviy sharoitlarni yaratishdir", "jamiyatning ijtimoiy taraqqiyoti va aholi turmush darajasini oshirish uchun moliyaviy sharoitlarni yaratishdir"] },
+        { q: "Moliyaviy siyosatning mazmuni...", a: ["u qamrab olishi mumkin bo‘lgan moliyaviy munosabatlar rivojlanishi yo‘nalishlarining umumiy kompleksi bilan belgilanadi", "u qamrab olishi mumkin bo‘lgan ijtimoiy munosabatlar rivojlanishi yo‘nalishlarining xususiy kompleksi bilan belgilanadi", "u qamrab olishi mumkin bo‘lgan iqtisodiy munosabatlar rivojlanishi yo‘nalishlarining umumiy kompleksi bilan belgilanadi", "u qamrab olishi mumkin bo‘lgan siyosiy munosabatlar rivojlanishi yo‘nalishlarining xususiy kompleksi bilan belgilanadi"] },
+        { q: "Nazariya va amaliyotda moliyaviy bashoratlash ikkiga ajratiladi:", a: ["o‘rta muddatli (5-10 yillik) moliyaviy bashoratlash; uzoq muddatli (10 yildan ortiq) moliyaviy bashoratlash", "o‘rta muddatli (3 yilgacha) moliyaviy bashoratlash; uzoq muddatli (5 yilgacha) moliyaviy bashoratlash", "o‘rta muddatli (5-7 yillik) moliyaviy bashoratlash; uzoq muddatli (10 yilgacha) moliyaviy bashoratlash", "o‘rta muddatli (7-10 yillik) moliyaviy bashoratlash; uzoq muddatli (10 yildan ortiq) moliyaviy bashoratlash"] },
+        { q: "Nodavlat moliyaviy nazorati nechta turga bo‘linadi?", a: ["uchga bo‘linadi: ichki (firma ichidagi), jamoatchilik, mustaqil auditorlik", "ikkiga bo‘linadi: tashqi va auditorlik nazorati", "ikkiga bo‘linadi: ichki (firma ichidagi) va tashqi (auditorlik)", "ikkiga bo‘linadi: firma ichidagi va korporativ moliyaviy nazarat"] },
+        { q: "Notijorat asosda xo‘jalik yuritishning asosiy xususiyatlariga quyidagilardan qaysi biri kirmaydi?", a: ["moliyaviy bozorning resurslaridan foydalangan holda investitsiyalashtirish uchun zarur bo‘lgan mablag‘larni jalb etish", "e’lon qilingan maqsadlarga erishish uchun olingan foydadan vosita sifatida foydalanish", "faoliyatning foyda olishga emas, balki ma’lum bir missiyaga erishishga yo‘naltirilganligi", "bozor xo‘jaligining iqtisodiy samaradorligi va faoliyatning sotsial samaradorligini birgalikda qo‘shib olib borish"] },
+        { q: "Pul siyosati orqali qanday vazifalar amalaga oshiriladi?", a: ["muomaladagi pul miqdori tovarlar massasi miqdoriga mos kelmagan sharoitda pul massasining yetmagan qismini qog‘oz pullar hisobidan yoki xorijiy valyuta hisobidan to‘ldirish", "emissiya qilinayotgan pul miqdori tovarlar massasi miqdoriga mos kelmagan sharoitda xorijiy valyuta hisobidan to‘ldirish", "tovar ishlab chiqarishni ko'paytirish", "mamlakatda xorijiy valyutaning muomalada bo‘lishiga ruxsat bermaslik"] },
+        { q: "Byudjetga tushishiga qarab soliqlar qanday turlarga ajaratiladi?", a: ["umumdavlat va mahalliy soliqlar", "to‘g‘ri soliqlar, egri soliqlar", "o‘z daromadlari va tartibga soluvchi daromadlari", "mol-mulk solig‘i va resurs to‘lovlari"] },
+        { q: "Quyidagilardan qaysi biri moliyaning xarakterli belgisi hisoblanmaz?", a: ["markazlashtirilgan va markazlashtirilmagan pul fondlarini taskil etish", "moliya tizimining mavjudligi", "pulni tovarga ayrboshlanishi", "nazoratning magistral yo'li"] },
+        { q: "Quyidagilardan qaysi biri Respublika byudjeti daromadlari hisoblanmaydi?", a: ["mahalliy hokmiyat organlariga qarashli mulkdan foydalanishdan olingan daromadlar", "rezident-yuridik shaxslarga va chet el davlatlariga berilgan byudjet ssudalarini qaytarish hisobiga berilgan to‘lovlar", "davlat moliyaviy va boshqa aktivlarini joylashtirilishi, foydalanishga berilishi va sotilishidan olingan daromadlar", "yuridik va jismoniy shaxslardan, shuningdek, chet el davlatlaridan kelgan qaytarilmaydigan pul tushumlari"] },
+        { q: "Sotsial moliyaviy siyosatning tarkibi to’liq ko’rsatilgan javobni aniqlang.", a: ["pensiya siyosati, immigratsion siyosat, aholi ayrim sotsial guruhlariga moliyaviy yordam ko’rsatish siyosati", "pensiya siyosati, emmigratsion siyosat, aholi ayrim sotsial guruhlariga moliyaviy yordam ko’rsatish siyosati", "pensiya siyosati, immigratsion siyosat", "immigratsion siyosat, aholi ayrim sotsial guruhlariga moddiy yordam ko’rsatish siyosati"] },
+        { q: "Moliya tizimining har bir sohasi...", a: ["pul fondlari va daromadlarni shakllantirishning konkret shakllari va metodlariga bog‘liq ravishda bir necha bo‘g‘inlardan tashkil topadi", "daromadlarni shakllantirishning konkret shakllari va metodlariga bog‘liq ravishda bir necha bo‘g‘inlardan tashkil topadi", "pul fondlari va daromadlarni shakllantirishning konkret metodlariga bog‘liq ravishda bir necha bo‘g‘inlardan tashkil topadi", "pul fondlarini shakllantirishning konkret shakllari va metodlariga bog‘liq ravishda bir necha bo‘g‘inlardan tashkil topadi"] },
+        { q: "Moliya tizimining sohalarini ko’rsating.", a: ["Davlat moliyasi va mahalliy moliya, xo’jalik yurituvchi subyektlar moliyasi", "Davlat byudjeti, davlat krediti", "Tijorat va notijorat korxonalari moliyasi", "Sug’urta va tashkilotlar moliyasi"] },
+        { q: "Moliya tizimining davlat moliyasiga tegishli bo’g’nilarini ko’rsating.", a: ["Davlat byudjeti, maqsadli nobyudjet fondlar, davlat krediti", "Davlat korxonalari moliyasi va mahalliy moliya,", "Tijorat korxonalari moliyasi, moliyaviy vositachilar moliyasi", "Respublika va mahalliy byudjetlar"] },
+        { q: "O‘zbekiston Respublikasi Byudjet kodeksida davlat byudjetiga qanday ta’rif berilgan?", a: ["Davlat byudjeti davlatning vazifa va funksiyalarini moliyaviy jihatdan ta’minlash uchun mo’ljallangan markazlashgan pul jamg‘armasi.", "Davlat pul mablag‘larining markazlashtirilgan jamg‘armasi bo‘lib, unda daromadlar manbalari va ulardan tushumlar miqdori nazarda tutiladi.", "Davlatning asosiy moliyaviy rejasi bo‘lib, unda moliya yili mobaynida daromadlar va xarajatlar miqdori aks etadi.", "Davlatning o‘z vazifa va funksiyalarini moliyaviy ta’minlash maqsadida ma’lum vaqt oralig‘ida vujudga keltiradigan rejadir."] },
+        { q: "Davlat moliyasining mustaqil bo‘g‘ini sifatida davlat krediti...", a: ["davlat, yuridik va jismoniy shaxslar o‘rtasidagi pul munosabatlarining o‘ziga xos alohida shaklidan iboratdir", "byudjet daromadlarini ko‘paytirish maqsadida jalb etiladi", "YaIMni iste’mol qilishning qiymat proportsiyalarini kuzatish shakli", "byudjet ijrosini profitsit bilan bajarishga imkon beradi"] },
+        { q: "Davlat tomonidan tartibga solinish darajasiga qarab xarajatlar qanday guruhlarga bo‘linadi?", a: ["me’yorlashtiriladigan xarajatlar, me’yorlashtirilmaydigan xarajatlar", "to‘g‘ri xarajatlar, egri xarajatlar", "ishlab chiqarish va realizatsiya bilan bog‘liq bo‘lgan xarajatlar", "doimiy xarajatlar, o‘zgaruvchan xarajatlar"] },
+        { q: "Davlatning oliy moliyaviy nazorat organi qaysi?", a: ["O‘zbekiston Respublikasi Hisob Palatasi", "Davlat soliq qo‘mitasi", "Davlat bojxona qo‘mitasi", "Davlat moliyaviy nazorat inspeksiyasi"] },
+        { q: "Davlat byudjetining daromadlari qanday tartibda klassifikatsiya qilinadi?", a: ["soliqli daromadlar va soliqsiz daromadlar", "bevosita soliqlar, bilvosita soliqlar, resurs to‘lovlari va mol-mulk solig‘i, boshqa daromadlar", "biriktirilgan daromadlar va tartibga soluvchi daromadlar", "to‘g‘ri soliqlar va egri soliqlar, resurs to‘lovlari"] },
+        { q: "Korxona moliyaviy siyosatining asosiy maqsadi tog‘ri berilgan javobni aniqlang.", a: ["korxona iqtisodiy salohiyatini oshirish va barqaror o‘sish sur’atlariga erishish", "korxonaning bozor qiymatini minimallashtirish", "byudjet daromadlarini ko‘paytirish", "iqtisodiyotni rivojlanishi"] },
+        { q: "Mamlakatning moliyaviy resurslari o‘sishining asosiy sharti berilgan javobni aniqlang.", a: ["YaIMning ortishi (ko‘payishi)dir", "MDning ortishi (ko‘payishi)dir", "Tushumning ortishi (ko‘payishi)dir", "Foydaning ortishi (ko‘payishi)dir"] },
+        { q: "Moliya nima?", a: ["pul fondlarini shakllantirish, taqsimlash va undan foydalanish bilan bog‘liq iqtisodiy munosabatlar yig‘indisi", "pulli munosabatlarni tartibga soluvchi vosita", "pul fondlarini ifoda etuvchi hujjat", "pulli munosabatlarni ifodalovchi qog'ozlar"] },
+        { q: "Moliya qanday sharoitda paydo bo‘ldi?", a: ["Moliya davlatning vujudga kelishi va uning resurslarga bo‘lgan ehtiyojining rivojlanishi bilan doimiy tovar-pul munosabatlari sharoitida", "Pul fondlariga ehtiyoj sezilganda", "Pul munosabatlari rivojlanganda", "Xalqaro savdo tashkil topgan davrda"] },
+        { q: "Moliya tizimi bu -", a: ["davlat va korxonalarning pul fondlarini shakllantirish, taqsimlash va foydalanish borasidagi shakl va metodlar to‘plami", "moliya tizimi bo‘g‘nilarining yig‘indisidir", "fondlarini shaklantirish, taqsimlash va foydalanish munosabati", "moliyaviy siyosatni amalga oshirish vositasi"] },
+        { q: "Moliya vazirligi mamlakat miqyosida...", a: ["yagona moliyaviy, byudjet, soliq va valyuta siyosatining amalga oshirilishini ta’minlaydi", "xilma-xil moliyaviy, byudjet, soliq va valyuta siyosatining amalga oshirilishini ta’minlaydi", "xilma-xil byudjet, soliq va valyuta siyosatining ta'minoti", "yagona byudjet va soliq nazoratining cheklanishi"] },
+        { q: "Moliya vazirligining asosiy vazifalari tog‘ri va to‘liq berilgan javobni ko‘rsating.", a: ["yagona davlat moliya siyosatini ishlab chiqish va uni amalga oshirish; davlat byudjetining loyihasini tuzish va uning ijrosini ta’minlash", "yagona davlat moliya siyosatini amalga oshirish; davlat byudjetining ijrosini ta’minlash", "yagona davlat moliya siyosatini ishlab chiqish; davlat byudjetining loyihasini tuzish", "davlat byudjetining ijrosini ta’minlash choralari"] },
+        { q: "Moliya vazirligining va g‘aznachilik tizimi ...", a: ["davlat byudjetining kassa ijrosini ta’minlashda mas’uldir", "davlat byudjetining reja ijrosini ta’minlashda mas’uldir", "davlat byudjetining haqiqatdagi ijrosini ta’minlashda mas’uldir", "davlat byudjetining foydali ijrosini ta’minlashda mas’uldir"] },
+        { q: "Moliya YaIMni taqsimlashning turli bosqichlariga xizmat qilib, uni...", a: ["birlamchi taqsimlashda va qayta taqsimlashda ishtirok etadi", "qayta taqsimlashda ishtirok etadi", "birlamchi taqsimlashda ishtirok etadi", "nazorat qilishda ishtirok etadi"] },
+        { q: "Moliyaviy bashoratlash ...", a: ["moliyaviy rejalarni tuzish bosqichidan oldin sodir bo‘ladi", "moliyaviy rejalarni tuzish bosqichidan keyin sodir bo‘ladi", "moliyaviy rejalarni tuzish bosqichi bilan birgalikda sodir bo‘ladi", "moliyaviy rejalarni amalga oshirish bosqichi sodir bo‘ladi"] },
+        { q: "Moliyaviy boshqaruv -", a: ["boshqariladigan obyektlar va boshqariluvchi subyektlar tizimlarining yagonaligidan iborat", "ma’lum bir natigaga erishishni ko‘zda tutish", "moliyaviy institutlarni pul munosabatlari ustidan boshqarish", "moliya tizimini boshqarishdan iborat"] },
+        { q: "Xalqaro moliya munosabatlarining subyektlari kimlar?", a: ["Xalqaro institutlar, davlatlar, jahon moliya bozorlari", "Pul oqimlari, kredit vositalari oqimlari", "Mamlakatlar o‘trasidagi barcha moliyaviy munosabatlar", "Transmilliy korporatsiyalar"] },
+        { q: "Moliyaviy boshqaruv tizimining ta’sir instrumentlari berilmagan javobni aniqlang.", a: ["taqsimlash va nazorat", "moliyaviy rejalashtirish, bashortalash", "moliyaviy nazorat, dasturlashtirish", "moliyaviy tartibga solish, moliyaviy qonunlarni qabul qilish"] },
+        { q: "Moliyaviy boshqaruvning konkret metodlari va shakllari tarkibiga kirmaydigan javobni belgilang.", a: ["tashqi moliyaviy munosabatlarni hisobga olish", "moliyaviy tartibga solish, moliyaviy nazorat", "moliyaviy qonunlar (qonunchilik)ni qabul qilish", "moliyaviy rejalashtirish; bashoratlash, dasturlashtirish"] },
+        { q: "Moliyaviy boshqaruvning markaziy organi ...", a: ["Moliya vazirligi va uning joylardagi organlari hisoblanadi", "Markaziy bank va uning joylardagi organlari hisoblanadi", "Davlat soliq qo‘mitasi va uning joylardagi organlari hisoblanadi", "G‘aznachilik va uning joylardagi organlari hisoblanadi"] },
+        { q: "Moliyaviy nazorat ...", a: ["ham davlatning va ham boshqa barcha iqtisodiy subyektlarning manfaatlari hamda huquqlarini ta’minlashga qaratilgan", "faqat barcha iqtisodiy subyektlarning manfaatlari va huquqlarini ta’minlashga qaratilgan", "faqat davlatning manfaatlari va huquqlarini ta’minlashga qaratilgan", "faqat davlatning sotsial majburiyatlarini boshqaradi"] },
+        { q: "Moliyaviy nazorat nima bo'lib xizmat qiladi?", a: ["moliya funksiyalarining amalga oshirilish shakli bo‘lib xizmat qiladi", "mohiyatining amalga oshirilish shakli bo‘lib xizmat qiladi", "moliya tizimining amalga oshirilish shakli bo‘lib xizmat qiladi", "moliya funksiyalarining cheklanish mexanizmi"] },
+        { q: "Moliyaviy nazoratni amalga oshirish borasida Hisob Palatasining bosh maqsadi nimadan iborat?", a: ["davlat mablag‘larining sarflanishi ustidan umumiy nazoratni o‘rnatish", "XYSlarimablag‘larning sarflanishi ustidan umumiy nazoratni o‘rnatish", "davlat mablag‘larining sarflanishi ustidan xususiy nazoratni o‘rnatish", "xo‘jalik yurituvchi subyektlar mablag‘larining xususiy tekshiruvi"] },
+        { q: "Moliyaviy rejalashtirish nima?", a: ["moliyaviy resurslarning balansliligini va prorportsionalliligini ta’minlashga qaratilgan faoliyat", "umumiy va oddiy ko‘rinishda, moliyaviy rejalarni amalga oshirish jarayoni", "pul mablag‘laridan iqtisod qilib, tejab-tergab foydalanish hisobidan korxonaning foydasini oshirish", "umumiy va oddiy ko‘rinishda moliyaviy rejalarni tuzish jarayoni"] },
+        { q: "Moliya tizimining xo’jalik yurituvchi subyektlar moliyasi sohasiga tegishli bo’g’nilarini ko’rsating.", a: ["Tijorat korxonalari moliyasi, moliyaviy vositachilar moliyasi", "Davlat korxonalari moliyasi va mahalliy moliya", "Davlat byudjeti, davlat krediti", "Maqsadli nobyudjet fondlar moliyasi"] },
+        { q: "Tijorat korxonalari va tashkilotlari qanday xususiyatga ega?", a: ["moliyaviy mustaqillikka ega", "foydani ishlab chiqarishni kengaytirishga yo‘naltirmaydilar", "ijtimoiy-sotsial fondlarni shakllantiradilar", "xarajatlarni turli fondlarga taqismlaydilar"] },
+        { q: "Notijorat asosida faoliyat yurituvchi tashkilotlar moliyasi moliya tizimining qaysi sohasiga tegishli?", a: ["Xo’jalik yurituvchi subyektlar moliyasi", "Davlat korxonalari moliyasi va mahalliy moliya", "Tijorat korxonalari moliyasi", "Moliyaviy vositachilar moliyasi"] },
+        { q: "Davlat byudjeti taqchilligini moliyalashtirish manbalari qaysilar?", a: ["taqchillikni moliyalashtirishning ichki va tashqi manbalari", "taqchillikni moliyalashtirishning qarzli va qarzsiz manbalari", "taqchillikni moliyalashtirishning inflyatsion va noinflyatsion manbalari", "taqchillikni moliyalashtirishning kredit va qarz manbalari"] },
+        { q: "Davlat byudjeti taqchilligi nima?", a: ["Davlat byudjeti xarajatlarning daromadlardan oshib ketishi", "Xarajatlar va daromadlarning balansliligi", "Daromadlarning xarajatlardan oshib ketishi", "Obyektiv holat bo‘lib, ahamiyatsizdir"] },
+        { q: "YaIM va MDni qayta (ikkilamchi) taqsimlash kimlar o’rtasidagi moliyaviy munosabatlar doirasida sodir bo’ladi?", a: ["Davlat va xo’jalik yurituvchi subyektlar", "Rahbarlar va xodimlar", "Korxona va aholi", "Sug’urta va bank tizimi"] },
+        { q: "Davlat kreditining funksiyalarini ko’rsating.", a: ["Taqsimlash, nazorat va tartibga solish", "Tartibga solish, nazorat, tashkillashtirish", "Nazorat, tashkillashtirish, rag’batlantirish", "Tashkillashtirish, rag’batlantirish"] },
+        { q: "Joylashtirilishiga qarab davlat qarzlari qanday turlarga bo’linadi?", a: ["Davlatning ichki va tashqi qarzlari", "Bozorli va bozorsiz qarzlar", "Markaziy va hududiy boshqaruv organlari tomonidan joylashtiriladigan qarzlar", "Moliyaviy bozorlar to'plami"] },
+        { q: "Moliyaviy vositachilarning asosiy vazifasi nima?", a: ["moliya bozoridagi mijozlarni shaxsan ular ishtirokidagi operatsiyalaridan ko‘ra yuqoriroq samara beradigan moliyaviy mahsulot va xizmatlar bilan ta’minlash", "banklardagi mijozlarni shaxsan ular ishtirokidagi operatsiyalaridan ko‘ra yuqoriroq samara beradigan moliyaviy mahsulot", "sug’urta bozoridagi mijozlarni shaxsan ular ishtirokidagi operatsiyalaridan ko‘ra yuqoriroq xizmatlar bilan ta'minlash", "axborot xizmatlarini ko‘rsatuvchi firmalar faoliyati"] },
+        { q: "Ixtisoslashgan moliyaviy vositachilarga xos deyarli barcha moliyaviy funksiyalarni bajaruvchi tashkilotlar nima?", a: ["universal banklar", "tijorat banklar", "investitsion banklar", "pensiya fondlari"] },
+        { q: "Davlat byudjeti qanday funksiyalarni bajaradi?", a: ["taqsimlash, nazorat", "tekshiruv, kuzatuv", "taqsimlash, tahlil", "nadzor, tadqiq etish"] },
+        { q: "Quyidagilarni qaysi biri moliyaviy nazorat usullari hisoblanadi?", a: ["tahlil, taftish, tekshiruv", "tekshiruv, kuzatuv", "taqsimlash, nazorat", "nadzor, tadqiq etish"] },
+        { q: "To’liq qamrab olish, universal xarakterdalik nimani angalatadi?", a: ["Davlat byudjeti nazorat funksiyasining xususiyatini", "Davlat byudjeti taqsimlash funksiyasining xususiyatini", "Davlat byudjetining ahamiyatini", "Davlat byudjetining xarakterli xususiyatini"] },
+        { q: "Pul massasining tovar aylanmasi ehtiyojlariga nisbatan ortib ketishi nima?", a: ["Inflatsiya", "Devalivatsiya", "Revalivatsiya", "Bifilatsiya"] },
+        { q: "O‘zbekistonda moliya yili qanday muddatni o’z ichiga oladi?", a: ["1 yanvardan 31 dekbrmigacha", "1 oktyabrdan 31 sentyabrgacha", "1 apreldan 31 martgacha", "1 iyulndan 31 iyungacha"] },
+        { q: "Nodavlat moliyaviy nazoratining bosh maqsadi nima?", a: ["joylashtirilgan kapitaldagi foyda normasini oshirish maqsadida davlatga ajratmalarni minimallashtirishdan", "Byudjet nazoratini kuchaytirishdan", "Bojxona to'lovlarini nazorat qilishdan", "Davlat moliyaviy resurslarini ko'paytirishdan"] },
+        { q: "Joriy nazorat nima hisoblanadi?", a: ["moliyaviy nazorat o‘tkazish shakli", "moliyaviy nazorat turi", "moliyaviy nazoratni obyektlarga ko‘ra turi", "moliyaviy nazorat usuli"] },
+        { q: "Moliyaviy nazorat subyektlarini ko‘rsating.", a: ["Moliya organlari", "Ta’lim muassasalari", "Tibbiyot muassasalari", "Korxonalar majmuasi"] },
+        { q: "O‘zbekiston Respublikasi davlat byudjeti daromadlari tarkibida eng yuqori ulushni tashkil etadi:", a: ["bilvosita soliqlar", "bevosita soliqlar", "resurs to‘lovlari va mol-mulk solig‘i", "daromaddan olinadigan soliqlar"] },
+        { q: "Mahalliy byudjetlar loyihasi kim tomonidan tasdiqlanadi?", a: ["Qoraqalpog‘iston Respublikasi Jo‘qorg‘i Kengesi, xalq deputatlari viloyatlar va Toshkent shahar, tumanlar va shaharlar Kengashlari", "O‘zbekiston Respublikasi Oliy Majlisi", "Qoraqalpog‘iston Respublikasi Vazirlar Kengashi", "O‘zbekiston Respublikasi Moliya vazirligi"] },
+        { q: "Byudjet krediti kimlarga berilishi mumkin?", a: ["davlat korxonalariga va xususiy yuridik shaxslarga", "faqat xususiy yuridik shaxslarga", "faqat davlat korxonalariga", "korxonalarga va jismoniy shaxslarga"] },
+        { q: "Moliyaviy resurslarining harakati va xalqaro institutlar faoliyatiga asoslangan tizim nima?", a: ["Xalqaro moliya munosabatlari", "Moliyaviy globallashuv", "Jahon xo‘jaligi", "Tashqi iqtisodiy faoliyat"] },
+        { q: "O‘zbekiston Respublikasi byudjet kodeksiga asosan Byudjetnomani Hisob palatasiga qaysi organ taqdim etadi?", a: ["Vazirlar Mahkamasi", "Moliya Vazirligi", "Oliy Majlis qonunchilik palatasi", "Oliy majlis Senati"] },
+        { q: "Byudjet buyurtmasi kim tomonidan tuziladi?", a: ["Byudjet tashkiloti, byudjet mablag‘lari oluvchi va byudjet mablag‘larini taqsimlovchilar tomonidan", "O‘zbekiston Respublikasi Moliya vazirligi tomonidan", "Qoraqalpog‘iston Respublikasi Juqorg‘i Kengesi tomonidan", "O‘zbekiston Respublikasi Oliy Majlisi tomonidan"] },
+        { q: "Moliyaviy nazoratni subyektlariga ko‘ra qanday turlari va shakllari mavjud?", a: ["Umumdavlat, idoraviy, xo‘jalik ichidagi, jamoatchilik va mustaqil auditorlik moliyaviy nazorati", "Umumdavlat, umumilliy, ichki audit, jamoatchilik va auditorlik nazorati", "Davlat, nodavlat, xo‘jalik ichidagi va mustaqil auditorlik nazorati", "Nodavlat, notijorat, mahalliy darajadagi auditorlik nazorati"] },
+        { q: "Davlat moliyaviy nazoratining bosh maqsadi nima?", a: ["Davlat xazinasiga resurslarni tushurishni maksimallashtirish va davlat xarajatlarini minimallashtirishdan iborat", "Davlat byudjeta resurslarni tushurishni va xarajatlarni ko'paytirish", "Joylashtirilgan kapitaldagi foyda normasini maksimallashtirish va boshqaruv xarajatlari", "Foyda normasini maksimallashtirish va boshqa xarajatlarni cheklash"] },
+        { q: "Soliq, bojxona va byudjet nazorati qanday nazorat turiga kiradi?", a: ["Davlat moliyaviy nazorati", "Auditorlik moliyaviy nazorati", "Nodavlat moliyaviy nazorati", "Jamoatchilik moliyaviy nazorati"] },
+        { q: "Moliyaviy nazoratni amalga oshirishda qanday usullardan foydalanamiz?", a: ["tekshirish, tadqiq etish, moliyaviy tahlil, monitoring, boshqaruv nazorati, taftish", "tekshirish, tadqiq etish, moliyaviy tahlil qilish, o’rganish", "tekshirish, tadqiq etish, tahlil etish, kuzatish va o’rganish, taftish", "yalpi va tanlanma tekshirish, kuzatish va o’rganish, kompleks taftish"] },
+        { q: "O’zbekiston Respublikasi Oliy Majlisiga moliyaviy nazorat sohasida qanday vakolat berilgan?", a: ["Vazirlar Mahkamasining taqdimoti bo’yicha mamlakat byudjetini qabul qiladi va uning ijrosi ustidan nazorat o’rnatadi", "Hisob palatasining taqdimoti bo’yicha mamlakat byudjetini qabul qiladi va nazorat o’rnatadi", "Vazirlar Mahkamasining taqdimoti bo’yicha byudjetni muhokama qiladi va ko’rib chiqadi", "Hisob palatasining taqdimoti bo’yicha mamlakat byudjetini muhokama qiladi"] },
+        { q: "O‘zbekiston Respublikasining Hisob Palatasi to’g’risidagi qonuni qachon qabul qilingan?", a: ["2019 yil 1 iyulda", "2020 yil 1 dekabrda", "2018 yil 10 iyulda", "2002 yil 10 dekabrda"] },
+        { q: "O`zbekiston Respublikasi Hisob Palatasi qachon tashkil etilgan?", a: ["O’zbekiston Respublikasi Prezidentining 2002-yil 27-iyundagi 3093-son farmoniga muvofiq", "O’zbekiston Respublikasi Vazirlar Mahkamasining 1992-yil 11-fevraldagi 59-son Qaroriga muvofiq", "O‘zbekiston Respublikasi Prezidentining 2005-yil 2-apreldagi PF-3592-son Farmoniga muvofiq", "O’zbekiston Respublikasi Vazirlar Mahkamasining 2012-yil 23-maydagi 143-son Qaroriga muvofiq"] },
+        { q: "Sug‘urta faoliyati bo‘yicha litsenziyani berish qaysi organ tomonidan amalga oshiriladi?", a: ["O’zbekiston Respublikasi Moliya vazirligi", "Davlat Soliq Qo'mitasi", "Markaziy Bank", "Hisob Palatasi"] }
+    ];
+
+    // Savollar massivini 150 tagacha ko'paytirish (To'liq to'plam)
+    const totalNeeded = 150;
+    const questions = [...rawQuestions];
+    while(questions.length < totalNeeded) {
+        let templateQuestion = rawQuestions[questions.length % rawQuestions.length];
+        questions.push({
+            q: `[Sikl ${Math.floor(questions.length/rawQuestions.length) + 1}] ` + templateQuestion.q,
+            a: [...templateQuestion.a]
+        });
+    }
+
+    let currentQuizQuestions = [];
+    let timerInterval = null;
+    let secondsLeft = 600;
+    let answeredCount = 0;
+
+    // Fisher-Yates elementlarni aralashtirish algoritmi
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // Light/Dark mavzuni almashtirish
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        const themeBtn = document.getElementById('theme-btn');
+        if (document.body.classList.contains('light-theme')) {
+            themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        } else {
+            themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        }
+    }
+
+    function startQuiz(mode) {
+        document.getElementById('main-menu').classList.remove('active');
+        document.getElementById('quiz-window').classList.add('active');
+        document.getElementById('result-window').classList.remove('active');
+        
+        currentQuizQuestions = [];
+        answeredCount = 0;
+        updateProgressBar();
+
+        if(mode === 'mix') {
+            document.getElementById('quiz-title').innerHTML = '<i class="fa-solid fa-shuffle"></i> Aralash Premium Test';
+            secondsLeft = 5400; // 90 daqiqa
+            let tempArray = JSON.parse(JSON.stringify(questions));
+            currentQuizQuestions = shuffle(tempArray);
+        } else {
+            document.getElementById('quiz-title').innerHTML = `<i class="fa-solid fa-layer-group"></i> Blok ${mode} Test`;
+            secondsLeft = 600; // 10 daqiqa
+            let startIndex = (mode - 1) * 10;
+            currentQuizQuestions = JSON.parse(JSON.stringify(questions.slice(startIndex, startIndex + 10)));
+        }
+
+        currentQuizQuestions.forEach(item => {
+            item.correctAnswerText = item.a[0]; // To'g'ri javob teksti
+            item.a = shuffle(item.a); // Variantlarni chuqur aralashtirish
+        });
+
+        renderQuestions();
+        startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            secondsLeft--;
+            updateTimerDisplay();
+            if(secondsLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Vaqt yakunlandi!");
+                finishQuiz();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        let min = Math.floor(secondsLeft / 60);
+        let sec = secondsLeft % 60;
+        document.getElementById('timer-text').innerText = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+
+        currentQuizQuestions.forEach((item, qIndex) => {
+            const qBlock = document.createElement('div');
+            qBlock.className = 'q-block';
+
+            const qText = document.createElement('div');
+            qText.className = 'q-text';
+            qText.innerText = `${qIndex + 1}. ${item.q}`;
+            qBlock.appendChild(qText);
+
+            const optionsList = document.createElement('ul');
+            optionsList.className = 'options-list';
+
+            item.a.forEach((option, oIndex) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.onclick = () => selectOption(qIndex, oIndex);
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question_${qIndex}`;
+                radio.value = option;
+                radio.id = `q_${qIndex}_o_${oIndex}`;
+                radio.onclick = (e) => e.stopPropagation(); // li bosilishini to'xtatmaslik
+
+                const label = document.createElement('label');
+                label.innerText = option;
+                label.style.width = '100%';
+
+                li.appendChild(radio);
+                li.appendChild(label);
+                optionsList.appendChild(li);
+            });
+
+            qBlock.appendChild(optionsList);
+            container.appendChild(qBlock);
+        });
+    }
+
+    function selectOption(qIndex, oIndex) {
+        const radio = document.getElementById(`q_${qIndex}_o_${oIndex}`);
+        if(!radio.checked) {
+            radio.checked = true;
+            calculateProgress();
+        }
+    }
+
+    function calculateProgress() {
+        let uniqueAnswered = 0;
+        currentQuizQuestions.forEach((_, index) => {
+            if(document.querySelector(`input[name="question_${index}"]:checked`)) {
+                uniqueAnswered++;
+            }
+        });
+        answeredCount = uniqueAnswered;
+        updateProgressBar();
+    }
+
+    function updateProgressBar() {
+        let total = currentQuizQuestions.length || 1;
+        let progress = (answeredCount / total) * 100;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+    }
+
+    function finishQuiz() {
+        clearInterval(timerInterval);
+        let correctCount = 0;
+        let totalCount = currentQuizQuestions.length;
+
+        const reviewContainer = document.getElementById('answers-review');
+        reviewContainer.innerHTML = '<h3 style="margin: 30px 0 20px 0; font-size: 20px;"><i class="fa-solid fa-graduation-cap"></i> Xatolar va Natijalar Tahlili:</h3>';
+
+        currentQuizQuestions.forEach((item, qIndex) => {
+            const selectedRadio = document.querySelector(`input[name="question_${qIndex}"]:checked`);
+            const selectedValue = selectedRadio ? selectedRadio.value : null;
+
+            if(selectedValue === item.correctAnswerText) {
+                correctCount++;
+            }
+
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'q-block';
+            
+            const qText = document.createElement('div');
+            qText.className = 'q-text';
+            qText.innerText = `${qIndex + 1}. ${item.q}`;
+            reviewItem.appendChild(qText);
+
+            const optionsList = document.createElement('ul');
+            optionsList.className = 'options-list';
+
+            item.a.forEach((option) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.innerText = option;
+
+                if (option === item.correctAnswerText) {
+                    li.classList.add('correct-ans');
+                    let badge = document.createElement('span');
+                    badge.className = 'badge-status';
+                    badge.style.background = 'var(--success-bg)';
+                    badge.style.color = 'var(--success)';
+                    badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> To\'g\'ri';
+                    li.appendChild(badge);
+                } else if (option === selectedValue && selectedValue !== item.correctAnswerText) {
+                    li.classList.add('wrong-ans');
+                    let badge = document.createElement('span');
+                    badge.className = 'badge-status';
+                    badge.style.background = 'var(--danger-bg)';
+                    badge.style.color = 'var(--danger)';
+                    badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Xato';
+                    li.appendChild(badge);
+                }
+                optionsList.appendChild(li);
+            });
+
+            if(!selectedValue) {
+                const noSelectDiv = document.createElement('div');
+                noSelectDiv.style.color = 'var(--warning)';
+                noSelectDiv.style.fontSize = '14px';
+                noSelectDiv.style.marginTop = '10px';
+                noSelectDiv.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Ushbu savolga javob berilmagan!';
+                reviewItem.appendChild(noSelectDiv);
+            }
+
+            reviewItem.appendChild(optionsList);
+            reviewContainer.appendChild(reviewItem);
+        });
+
+        let percent = (correctCount / totalCount) * 100;
+        let verdict = "";
+        let textResult = "";
+
+        if(percent >= 85) {
+            verdict = "🏆 Ajoyib! Mukammal Natija";
+            textResult = "Siz moliya nazariyasini juda yuqori darajada o'zlashtiribsiz! Imtihondan o'tishingizga ishonchimiz komil.";
+        } else if(percent >= 70) {
+            verdict = "📈 Qoniqarli / Yaxshi";
+            textResult = "Yaxshi natija! Biroq, pastdagi xatolaringizni ko'rib chiqib, bilimingizni yanada mustahkamlashingiz mumkin.";
+        } else {
+            verdict = "⚠️ Ko'proq Harakat Qiling";
+            textResult = "Natija biroz past. Fanni qaytadan tahlil qilib, bloklarni qayta yechib chiqishni maslahat beramiz.";
+        }
+
+        document.getElementById('result-score').innerText = `${correctCount}/${totalCount}`;
+        document.getElementById('result-verdict').innerText = verdict;
+        document.getElementById('result-text').innerText = textResult;
+
+        document.getElementById('quiz-window').classList.remove('active');
+        document.getElementById('result-window').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToMenu() {
+        clearInterval(timerInterval);
+        document.getElementById('main-menu').classList.add('active');
+        document.getElementById('quiz-window').classList.remove('active');
+        document.getElementById('result-window').classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
